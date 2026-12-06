@@ -2,6 +2,12 @@
 
 Clipdown is a macOS desktop interface for yt-dlp. It is being built as a focused first version: inspect one URL, compare available formats, choose a destination, queue downloads, watch progress, and cancel an active item.
 
+## Demo
+
+[![Clipdown demo: paste a URL, pick a format, queue it, watch it download](docs/clipdown-demo-preview.png)](docs/clipdown-demo.mp4)
+
+A 22-second walkthrough ([watch the MP4](docs/clipdown-demo.mp4)). The URL, format names, sizes and file name shown are illustrative.
+
 ## Requirements
 
 - macOS 14.4 or newer (the packaged build targets Apple silicon)
