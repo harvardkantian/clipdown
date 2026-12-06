@@ -37,6 +37,13 @@ from PySide6.QtWidgets import (
 
 from .downloads import DownloadWorker, FormatChoice, InspectWorker
 
+# Action blue, taken from the app icon. Used for primary actions and the active
+# sidebar item in both light and dark appearance.
+ACTION_BLUE = "#2865E8"
+ACTION_BLUE_HOVER = "#3F77F0"
+ACTION_BLUE_PRESSED = "#1F54C9"
+ACTION_ON = "#FFFFFF"
+
 
 @dataclass
 class QueueEntry:
@@ -144,17 +151,22 @@ class MainWindow(QMainWindow):
             QWidget { font-size: 13px; }
             QListWidget#sidebar { background: palette(alternate-base); padding: 12px 8px; }
             QListWidget#sidebar::item { padding: 9px 12px; border-radius: 6px; margin: 2px 0; }
-            QListWidget#sidebar::item:selected { background: palette(highlight); color: palette(highlighted-text); }
+            QListWidget#sidebar::item:selected { background: @blue@; color: @on@; }
             QLabel#pageTitle { font-size: 23px; font-weight: 650; }
             QLabel#sectionTitle { font-size: 15px; font-weight: 600; }
             QLabel#muted { color: palette(window-text); }
             QLineEdit { min-height: 30px; padding: 0 9px; border: 1px solid palette(midlight); border-radius: 6px; background: palette(base); color: palette(text); }
             QPushButton { min-height: 30px; padding: 0 12px; border: 1px solid palette(midlight); border-radius: 6px; background: palette(button); color: palette(button-text); }
-            QPushButton#primary { font-weight: 600; border-color: palette(highlight); background: palette(highlight); color: palette(highlighted-text); }
+            QPushButton#primary { font-weight: 600; border-color: @blue@; background: @blue@; color: @on@; }
+            QPushButton#primary:hover { border-color: @hover@; background: @hover@; }
+            QPushButton#primary:pressed { border-color: @pressed@; background: @pressed@; }
             QPushButton#primary:disabled { border-color: palette(midlight); background: palette(midlight); color: palette(mid); }
             QTableWidget { gridline-color: palette(midlight); border: 1px solid palette(midlight); background: palette(base); color: palette(text); }
             QHeaderView::section { padding: 7px 8px; font-weight: 600; }
-            """
+            """.replace("@blue@", ACTION_BLUE)
+            .replace("@hover@", ACTION_BLUE_HOVER)
+            .replace("@pressed@", ACTION_BLUE_PRESSED)
+            .replace("@on@", ACTION_ON)
         )
 
     def _make_add_page(self) -> QWidget:

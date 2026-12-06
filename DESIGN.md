@@ -2,8 +2,10 @@
 name: Clipdown
 description: A clear macOS utility for inspecting and managing yt-dlp downloads.
 colors:
-  primary: "AccentColor"
-  primary-on: "HighlightText"
+  primary: "#2865E8"
+  primary-hover: "#3F77F0"
+  primary-pressed: "#1F54C9"
+  primary-on: "#FFFFFF"
   window: "Canvas"
   text: "CanvasText"
   border: "ButtonBorder"
@@ -59,7 +61,7 @@ Keep the window calm and task-led. The URL and its available formats lead; desti
 
 ## Colors
 
-Use Qt's system palette roles for window, text, borders, selection, and button colors. This follows the user's light or dark appearance and accent choice. Keep primary actions on the platform highlight color, with the matching highlighted text color. **The System Palette Rule.** Do not replace appearance-aware palette roles with fixed light-theme colors.
+Use Qt's system palette roles for window, text, borders, table selection, and secondary button colors. This follows the user's light or dark appearance. **The Action Blue Rule.** Blue (`#2865E8`, from the app icon) is the one action color: primary actions and the active sidebar item use it with white text, brighter on hover and darker when pressed. It reads well on light and dark surfaces, so it stays fixed instead of following the system accent. Do not replace the other appearance-aware palette roles with fixed light-theme colors.
 
 ## Typography
 
@@ -75,13 +77,13 @@ The interface is flat. Let macOS provide the window's native shadow; do not add 
 
 ## Shapes
 
-Controls use gently rounded corners (6px). Inputs and secondary buttons use a thin system border; selected navigation and primary actions use the system accent. Keep tables square-edged and visually quiet.
+Controls use gently rounded corners (6px). Inputs and secondary buttons use a thin system border; selected navigation and primary actions use action blue. Keep tables square-edged and visually quiet.
 
 ## Components
 
 ### Primary action
 
-Use the system accent fill and highlighted text for the next meaningful action. Keep disabled actions visibly disabled and avoid competing custom colors.
+Use the action blue fill with white text for the next meaningful action, with hover and pressed shades. Keep disabled actions visibly disabled and avoid competing custom colors.
 
 ### URL field
 
@@ -89,7 +91,7 @@ Use a 30px minimum height, 9px horizontal inset, system field surface, and a thi
 
 ### Navigation
 
-Use a text-only sidebar with 12px horizontal and 9px vertical item padding. The active destination gets the system highlight fill; inactive destinations remain quiet and readable.
+Use a text-only sidebar with 12px horizontal and 9px vertical item padding. The active destination gets the action blue fill; inactive destinations remain quiet and readable.
 
 ### Format table
 
@@ -103,7 +105,8 @@ Keep the selected format, progress bar, status, and Cancel or Remove action toge
 
 ### Do:
 
-- **Do** use the current system palette so selection and text adapt to light and dark appearance.
+- **Do** use the current system palette for text, surfaces, and table selection so they adapt to light and dark appearance.
+- **Do** keep blue as the only action color.
 - **Do** keep empty, checking, complete, cancelled, and failed states explicit.
 - **Do** show the selected format and destination for each queued item.
 
@@ -111,4 +114,4 @@ Keep the selected format, progress bar, status, and Cancel or Remove action toge
 
 - **Don't** invent media titles, sizes, or progress to decorate an empty state.
 - **Don't** hide the selected format or download state behind a separate detail screen.
-- **Don't** add decorative shadows, accent stripes, emoji, or fixed-theme colors.
+- **Don't** add decorative shadows, accent stripes, emoji, or other fixed colors besides action blue.
