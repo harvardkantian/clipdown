@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/clipdown-icon.png" width="128" height="128" alt="Clipdown app icon">
+</p>
+
 # Clipdown
 
 Clipdown is a macOS desktop interface for yt-dlp. It is being built as a focused first version: inspect one URL, compare available formats, choose a destination, queue downloads, watch progress, and cancel an active item.
