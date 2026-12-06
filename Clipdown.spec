@@ -54,6 +54,6 @@ coll = COLLECT(
 app = BUNDLE(
     coll,
     name='Clipdown.app',
-    icon=None,
+    icon='assets/Clipdown.icns',
     bundle_identifier='com.kodatools.clipdown',
 )
